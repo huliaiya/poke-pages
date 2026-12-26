@@ -169,7 +169,10 @@
   .modal-title { font-size: 16px; font-weight: 700; color: var(--txt-strong); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .modal-close { margin-top: 0; flex: none; }
   .modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; padding: 14px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .modal-grid img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--img-bg); border: 1px solid var(--line); pointer-events: none; }
+  .modal-grid img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--img-bg); border: 1px solid var(--line); pointer-events: auto; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+  .modal-grid img.dl-flash { animation: dlflash .32s ease; }
+  @keyframes dlflash { 0% { box-shadow: 0 0 0 0 rgba(123,211,255,0) } 40% { box-shadow: 0 0 0 6px rgba(123,211,255,.55) } 100% { box-shadow: 0 0 0 0 rgba(123,211,255,0) } }
+  .type.dl-flash { animation: dlflash .32s ease; }
   .modal-grid .empty { grid-column: 1 / -1; }
   @media (max-width: 520px) {
     .wrap { padding-top: 28px; }
@@ -203,7 +206,8 @@
   </section>
 
   <section>
-    <h2>图库预览（点击查看类型内全部图片）</h2>
+    <h2>图库预览（点击查看全部 · 长按下载）</h2>
+    <div class="empty" style="grid-column:1/-1;margin-bottom:10px;">类型顺序每次打开随机打乱 · 点类型卡片查看全部图片 · 长按图片或类型卡片可下载</div>
     <div class="types" id="types"><div class="empty">图库索引加载中...</div></div>
   </section>
 
@@ -269,6 +273,31 @@ const fmtShortDate = iso => {
   return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`
 }
 
+function pokeUrl(type, f) {
+  return `./poke/${encodeURIComponent(type)}/${encodeURIComponent(f)}`
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement("a")
+  a.href = url
+  a.download = filename
+  a.rel = "noopener"
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+}
+
+function flash(el) {
+  el.classList.remove("dl-flash")
+  void el.offsetWidth
+  el.classList.add("dl-flash")
+}
+
+function downloadImage(img, type, file) {
+  flash(img)
+  triggerDownload(pokeUrl(type, file), `${type}-${file}`)
+}
+
 function openTypeModal(type, files) {
   $("modal-title").textContent = `${type} · ${files.length} 张`
   const grid = $("modal-grid")
@@ -283,7 +312,22 @@ function openTypeModal(type, files) {
     const img = document.createElement("img")
     img.loading = "lazy"
     img.alt = type
-    img.src = `./poke/${encodeURIComponent(type)}/${encodeURIComponent(f)}`
+    img.src = pokeUrl(type, f)
+    img.addEventListener("contextmenu", e => {
+      e.preventDefault()
+      downloadImage(img, type, f)
+    })
+    let pressTimer = null
+    let moved = false
+    img.addEventListener("touchstart", () => {
+      moved = false
+      pressTimer = setTimeout(() => downloadImage(img, type, f), 500)
+    }, { passive: true })
+    img.addEventListener("touchmove", () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null }
+      moved = true
+    }, { passive: true })
+    img.addEventListener("touchend", () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null } })
     grid.appendChild(img)
   }
   $("type-modal").hidden = false
@@ -299,17 +343,27 @@ function closeTypeModal() {
 function renderTypes(index) {
   const grid = $("types")
   grid.innerHTML = ""
-  for (const type of Object.keys(index)) {
+  // 每次打开网页随机打乱类型顺序
+  const types = Object.keys(index)
+  for (let i = types.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[types[i], types[j]] = [types[j], types[i]]
+  }
+  for (const type of types) {
     const files = index[type] || []
     const card = document.createElement("div")
     card.className = "type"
     card.setAttribute("role", "button")
     card.tabIndex = 0
-    card.title = type + "（点击查看全部图片）"
+    card.title = type + "（点击查看全部图片，长按可下载当前预览图）"
     const img = document.createElement("img")
     img.loading = "lazy"
     img.alt = type
-    if (files.length) img.src = `./poke/${encodeURIComponent(type)}/${encodeURIComponent(files[Math.floor(Math.random() * files.length)])}`
+    let previewFile = ""
+    if (files.length) {
+      previewFile = files[Math.floor(Math.random() * files.length)]
+      img.src = pokeUrl(type, previewFile)
+    }
     const meta = document.createElement("div")
     meta.className = "meta"
     meta.innerHTML = `<span class="name"></span><span class="cnt">${files.length}</span>`
@@ -319,6 +373,24 @@ function renderTypes(index) {
     card.addEventListener("click", open)
     card.addEventListener("keydown", e => {
       if (e.key === "Enter") open()
+    })
+    // 长按类型卡片：下载当前预览图
+    let pressTimer = null
+    let moved = false
+    card.addEventListener("touchstart", () => {
+      moved = false
+      pressTimer = setTimeout(() => {
+        if (previewFile) downloadImage(card, type, previewFile)
+      }, 500)
+    }, { passive: true })
+    card.addEventListener("touchmove", () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null }
+      moved = true
+    }, { passive: true })
+    card.addEventListener("touchend", () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null } })
+    card.addEventListener("contextmenu", e => {
+      e.preventDefault()
+      if (previewFile) downloadImage(card, type, previewFile)
     })
     grid.appendChild(card)
   }

@@ -3,20 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>QQBot 戳一戳图库</title>
 <meta name="description" content="QQ 官方机器人戳一戳图库，提供随机表情包图片索引与使用说明">
 <style>
-  :root { --card: rgba(255,255,255,.055); --line: rgba(255,255,255,.09); --txt: #eef1f8; --sub: #98a3ba; --accent: #7bd3ff; --accent2: #b18cff; }
+  :root {
+    color-scheme: dark;
+    --card: rgba(255,255,255,.055);
+    --line: rgba(255,255,255,.09);
+    --line-strong: rgba(123,211,255,.38);
+    --txt: #eef1f8;
+    --txt-strong: #ffffff;
+    --sub: #98a3ba;
+    --body-text: #cfd6e6;
+    --accent: #7bd3ff;
+    --accent2: #b18cff;
+    --pre-bg: #0a0d18;
+    --pre-txt: #cfe3ff;
+    --img-bg: #141827;
+    --bar-bg: rgba(255,255,255,.07);
+    --code-bg: rgba(255,255,255,.08);
+    --footer: #67708a;
+    --shadow: none;
+    --bg:
+      radial-gradient(900px 500px at 15% -10%, rgba(70,110,220,.35), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(160,90,255,.25), transparent 55%),
+      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+    --title-grad: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --card: rgba(255,255,255,.80);
+      --line: rgba(15,23,42,.10);
+      --line-strong: rgba(37,99,235,.35);
+      --txt: #1e293b;
+      --txt-strong: #0f172a;
+      --sub: #64748b;
+      --body-text: #334155;
+      --accent: #2563eb;
+      --accent2: #7c3aed;
+      --pre-bg: #f8fafc;
+      --pre-txt: #1e293b;
+      --img-bg: #e2e8f0;
+      --bar-bg: rgba(15,23,42,.08);
+      --code-bg: rgba(15,23,42,.07);
+      --footer: #94a3b8;
+      --shadow: 0 6px 22px rgba(15,23,42,.06);
+      --bg:
+        radial-gradient(900px 500px at 15% -10%, rgba(96,165,250,.28), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(167,139,250,.22), transparent 55%),
+        linear-gradient(180deg, #f6f9ff 0%, #eef2f9 100%);
+      --title-grad: linear-gradient(92deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+    }
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     min-height: 100vh;
     color: var(--txt);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background:
-      radial-gradient(900px 500px at 15% -10%, rgba(70,110,220,.35), transparent 60%),
-      radial-gradient(800px 500px at 90% 0%, rgba(160,90,255,.25), transparent 55%),
-      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+    background: var(--bg);
     background-attachment: fixed;
   }
   a { color: var(--accent); text-decoration: none; }
@@ -25,51 +72,59 @@
   header { text-align: center; padding: 18px 0 8px; }
   h1 {
     margin: 0 0 12px; font-size: clamp(30px, 5.4vw, 46px); letter-spacing: 1px; font-weight: 800;
-    background: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    background: var(--title-grad);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .sub { color: var(--sub); font-size: 14.5px; line-height: 1.7; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 30px 0 26px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    box-shadow: var(--shadow);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     transition: transform .15s ease, border-color .15s ease;
   }
-  .card:hover { transform: translateY(-2px); border-color: rgba(123,211,255,.35); }
-  .card .num { font-size: 28px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .card .num { font-size: 28px; font-weight: 800; color: var(--txt-strong); font-variant-numeric: tabular-nums; }
   .card .label { margin-top: 6px; font-size: 12.5px; color: var(--sub); }
   section {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 24px;
-    margin-bottom: 22px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    margin-bottom: 22px; box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
-  section h2 { margin: 0 0 16px; font-size: 17px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  section h2 { margin: 0 0 16px; font-size: 17px; font-weight: 700; color: var(--txt-strong); display: flex; align-items: center; gap: 8px; }
   section h2::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, var(--accent), var(--accent2)); }
   .rank { display: grid; gap: 12px; }
   .rank-row { font-size: 14px; }
   .rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .rank-name { color: #e8ecf4; }
+  .rank-name { color: var(--txt-strong); }
   .rank-count { color: var(--sub); font-variant-numeric: tabular-nums; }
-  .bar { height: 8px; margin-top: 5px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .bar { height: 8px; margin-top: 5px; border-radius: 99px; background: var(--bar-bg); overflow: hidden; }
   .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
-  .empty { color: var(--sub); font-size: 14px; padding: 6px 0; }
+  .empty { color: var(--sub); font-size: 14px; padding: 6px 0; line-height: 1.7; }
+  .btn {
+    margin-top: 10px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; color: var(--accent); cursor: pointer; font-size: 13px;
+  }
+  .btn:hover { border-color: var(--line-strong); }
   .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
-  .type { background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
-  .type:hover { transform: translateY(-2px); border-color: rgba(123,211,255,.4); }
-  .type img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #141827; }
+  .types .empty { grid-column: 1 / -1; }
+  .type { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+  .type:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .type img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--img-bg); }
   .type .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 10px; font-size: 13px; }
-  .type .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .type .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--txt); }
   .type .cnt { color: var(--sub); font-size: 12px; flex: none; }
-  .doc p { margin: 0 0 10px; color: #cfd6e6; font-size: 14px; line-height: 1.75; }
-  .doc h3 { margin: 18px 0 8px; font-size: 14.5px; color: #fff; }
+  .doc p { margin: 0 0 10px; color: var(--body-text); font-size: 14px; line-height: 1.75; }
+  .doc h3 { margin: 18px 0 8px; font-size: 14.5px; color: var(--txt-strong); }
   pre {
     margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; overflow-x: auto;
-    background: #0a0d18; border: 1px solid var(--line);
-    font-size: 12.5px; line-height: 1.7; color: #cfe3ff;
+    background: var(--pre-bg); border: 1px solid var(--line);
+    font-size: 12.5px; line-height: 1.7; color: var(--pre-txt);
   }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-  p code, li code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
-  .doc ul { margin: 0 0 10px; padding-left: 20px; color: #cfd6e6; font-size: 14px; line-height: 1.8; }
-  footer { margin-top: 34px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+  p code, li code { background: var(--code-bg); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  .doc ul { margin: 0 0 10px; padding-left: 20px; color: var(--body-text); font-size: 14px; line-height: 1.8; }
+  footer { margin-top: 34px; text-align: center; color: var(--footer); font-size: 12.5px; line-height: 1.8; }
   @media (max-width: 520px) {
     .wrap { padding-top: 28px; }
     section { padding: 18px 16px; }
@@ -92,12 +147,12 @@
 
   <section>
     <h2>调用排行</h2>
-    <div class="rank" id="rank"><div class="empty">加载中...</div></div>
+    <div class="rank" id="rank"><div class="empty">统计加载中...</div></div>
   </section>
 
   <section>
     <h2>图库预览</h2>
-    <div class="types" id="types"></div>
+    <div class="types" id="types"><div class="empty">图库索引加载中...</div></div>
   </section>
 
   <section class="doc">
@@ -128,9 +183,9 @@ const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)
       <li>配置在 <code>config/QQBot-Poke-Plugin.yaml</code> 或锅巴面板「QQBot 戳一戳」中修改</li>
       <li><code>mode</code>：<code>image</code> 图片 / <code>text</code> 文本 / <code>mix</code> 图片+文本 / <code>random</code> 随机</li>
       <li><code>imageType</code>：<code>all</code> 随机类型，或指定类型名</li>
-      <li>有人戳机器人时，会自动从本图库随机取图回复</li>
+      <li>群聊、私聊里戳机器人时，都会自动从本图库随机取图回复</li>
     </ul>
-    <p>调用统计由插件自动上报，本页面的「总调用次数」和「调用排行」来自 <code>stats.json</code>。</p>
+    <p>调用统计由插件自动上报，本页面的「总调用次数」和「调用排行」来自 <code>stats.json</code>；若暂时获取不到，可稍后刷新重试。</p>
   </section>
 
   <footer>
@@ -168,19 +223,24 @@ function renderTypes(index) {
   }
 }
 
+function renderRankState(text) {
+  $("rank").innerHTML = `<div class="empty"></div>`
+  $("rank").querySelector(".empty").textContent = text
+}
+
 function renderStats(stats) {
   const total = stats?.total || 0
   const types = stats?.types || {}
   $("stat-total").textContent = fmt(total)
   $("stat-updated").textContent = stats?.updatedAt ? new Date(stats.updatedAt).toLocaleDateString("zh-CN") : "-"
-  const rank = $("rank")
   const entries = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 10)
   if (!entries.length) {
-    rank.innerHTML = `<div class="empty">暂无调用记录，去戳一下机器人试试吧</div>`
+    renderRankState(total ? "暂无类型明细数据" : "暂无调用记录，去戳一下机器人试试吧")
     return
   }
   const max = entries[0][1]
-  rank.innerHTML = entries.map(([name, count]) => `
+  const rank = $("rank")
+  rank.innerHTML = entries.map(([, count]) => `
     <div class="rank-row">
       <div class="rank-head"><span class="rank-name"></span><span class="rank-count">${fmt(count)} 次</span></div>
       <div class="bar"><i style="width:${Math.max(6, Math.round(count / max * 100))}%"></i></div>
@@ -188,27 +248,42 @@ function renderStats(stats) {
   rank.querySelectorAll(".rank-name").forEach((el, i) => { el.textContent = entries[i][0] })
 }
 
-async function main() {
+function renderStatsError() {
+  $("stat-total").textContent = "—"
+  $("stat-updated").textContent = "-"
+  $("rank").innerHTML = `<div class="empty">调用统计暂时获取不到，可能是网络波动或数据文件尚未生成，请稍后刷新重试。</div><button class="btn" id="retry-stats" type="button">重新获取</button>`
+  $("retry-stats").onclick = loadStats
+}
+
+async function loadStats() {
+  renderRankState("统计加载中...")
   try {
-    const indexRes = await fetch("./index.json?t=" + Date.now())
-    const index = await indexRes.json()
-    const typeNames = Object.keys(index)
-    $("stat-types").textContent = fmt(typeNames.length)
-    $("stat-files").textContent = fmt(typeNames.reduce((n, t) => n + (index[t]?.length || 0), 0))
-    renderTypes(index)
-  } catch (e) {
-    $("stat-types").textContent = "-"
-    $("stat-files").textContent = "-"
-  }
-  try {
-    const statsRes = await fetch("./stats.json?t=" + Date.now())
-    if (statsRes.ok) renderStats(await statsRes.json())
-    else renderStats(null)
-  } catch (e) {
-    renderStats(null)
+    const res = await fetch("./stats.json?t=" + Date.now(), { cache: "no-store" })
+    if (!res.ok) throw new Error("HTTP " + res.status)
+    renderStats(await res.json())
+  } catch (err) {
+    renderStatsError()
   }
 }
-main()
+
+async function loadIndex() {
+  try {
+    const res = await fetch("./index.json?t=" + Date.now(), { cache: "no-store" })
+    if (!res.ok) throw new Error("HTTP " + res.status)
+    const index = await res.json()
+    const types = Object.keys(index)
+    $("stat-types").textContent = fmt(types.length)
+    $("stat-files").textContent = fmt(types.reduce((n, t) => n + (index[t]?.length || 0), 0))
+    renderTypes(index)
+  } catch (err) {
+    $("stat-types").textContent = "-"
+    $("stat-files").textContent = "-"
+    $("types").innerHTML = `<div class="empty">图库索引暂时获取不到，请稍后刷新重试。</div>`
+  }
+}
+
+loadIndex()
+loadStats()
 </script>
 </body>
 </html>

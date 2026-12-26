@@ -72,7 +72,20 @@
   a:hover { text-decoration: underline; }
   button, .card, .type, .btn, a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   button:focus, .card:focus, .type:focus, .btn:focus, a:focus { outline: none; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 44px 18px 70px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 44px 18px 70px; position: relative; z-index: 1; }
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none;
+    background-image: linear-gradient(180deg, rgba(8,10,18,.82) 0%, rgba(8,10,18,.90) 100%), var(--bg-img, none);
+    background-position: 0 0, center 25%;
+    background-size: 100% 100%, cover;
+    background-repeat: no-repeat, no-repeat;
+  }
+  .bg-layer.active { display: block; }
+  @media (prefers-color-scheme: light) {
+    .bg-layer {
+      background-image: linear-gradient(180deg, rgba(246,249,255,.86) 0%, rgba(238,242,249,.92) 100%), var(--bg-img, none);
+    }
+  }
   header { text-align: center; padding: 18px 0 8px; }
   h1 {
     margin: 0 0 12px; font-size: clamp(30px, 5.4vw, 46px); letter-spacing: 1px; font-weight: 800;
@@ -160,6 +173,7 @@
 </style>
 </head>
 <body>
+<div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <h1>QQBot 戳一戳图库</h1>
@@ -380,6 +394,19 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("type-modal").hidden) closeTypeModal()
 })
 
+function loadBackground() {
+  const layer = $("bg-layer")
+  const url = `https://t.alcy.cc/mp?t=${Date.now()}`
+  const probe = new Image()
+  probe.onload = () => {
+    layer.style.setProperty("--bg-img", `url("${url}")`)
+    layer.classList.add("active")
+  }
+  probe.onerror = () => {}
+  probe.src = url
+}
+
+loadBackground()
 loadIndex()
 loadStats()
 </script>

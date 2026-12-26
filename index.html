@@ -76,16 +76,22 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .sub { color: var(--sub); font-size: 14.5px; line-height: 1.7; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 30px 0 26px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 30px 0 26px; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    min-width: 0; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px;
     box-shadow: var(--shadow);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     transition: transform .15s ease, border-color .15s ease;
   }
   .card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .card .num { font-size: 28px; font-weight: 800; color: var(--txt-strong); font-variant-numeric: tabular-nums; }
-  .card .label { margin-top: 6px; font-size: 12.5px; color: var(--sub); }
+  .card .num {
+    font-size: clamp(22px, 5vw, 28px); font-weight: 800; color: var(--txt-strong);
+    font-variant-numeric: tabular-nums; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card .num.date { font-size: clamp(20px, 4.4vw, 26px); letter-spacing: .5px; }
+  .card .label { margin-top: 6px; font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   section {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 24px;
     margin-bottom: 22px; box-shadow: var(--shadow);
@@ -97,7 +103,7 @@
   .rank-row { font-size: 14px; }
   .rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .rank-name { color: var(--txt-strong); }
-  .rank-count { color: var(--sub); font-variant-numeric: tabular-nums; }
+  .rank-count { color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar { height: 8px; margin-top: 5px; border-radius: 99px; background: var(--bar-bg); overflow: hidden; }
   .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
   .empty { color: var(--sub); font-size: 14px; padding: 6px 0; line-height: 1.7; }
@@ -128,6 +134,7 @@
   @media (max-width: 520px) {
     .wrap { padding-top: 28px; }
     section { padding: 18px 16px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -139,14 +146,15 @@
   </header>
 
   <div class="cards">
-    <div class="card"><div class="num" id="stat-total">-</div><div class="label">总调用次数</div></div>
+    <div class="card"><div class="num" id="stat-total">-</div><div class="label">总调用次数（累计）</div></div>
+    <div class="card"><div class="num" id="stat-today">-</div><div class="label">今日调用次数</div></div>
     <div class="card"><div class="num" id="stat-types">-</div><div class="label">图片类型</div></div>
     <div class="card"><div class="num" id="stat-files">-</div><div class="label">图片总数</div></div>
-    <div class="card"><div class="num" id="stat-updated">-</div><div class="label">最近更新</div></div>
+    <div class="card"><div class="num date" id="stat-updated">-</div><div class="label">最近更新</div></div>
   </div>
 
   <section>
-    <h2>调用排行</h2>
+    <h2>调用排行（累计）</h2>
     <div class="rank" id="rank"><div class="empty">统计加载中...</div></div>
   </section>
 
@@ -185,7 +193,7 @@ const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)
       <li><code>imageType</code>：<code>all</code> 随机类型，或指定类型名</li>
       <li>群聊、私聊里戳机器人时，都会自动从本图库随机取图回复</li>
     </ul>
-    <p>调用统计由插件自动上报，本页面的「总调用次数」和「调用排行」来自 <code>stats.json</code>；若暂时获取不到，可稍后刷新重试。</p>
+    <p>调用统计由插件自动上报：<code>total</code>/<code>types</code> 为累计数据，「调用排行」按累计次数排序；<code>today</code> 为今日（服务器日期）调用数。若统计暂时获取不到，可稍后刷新重试。</p>
   </section>
 
   <footer>
@@ -196,6 +204,14 @@ const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)
 <script>
 const fmt = n => Number(n || 0).toLocaleString("zh-CN")
 const $ = id => document.getElementById(id)
+
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+const fmtShortDate = iso => {
+  if (!iso) return "-"
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return "-"
+  return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`
+}
 
 function renderTypes(index) {
   const grid = $("types")
@@ -231,8 +247,11 @@ function renderRankState(text) {
 function renderStats(stats) {
   const total = stats?.total || 0
   const types = stats?.types || {}
+  const todayTotal = stats?.today && stats.today.date === dateKey(new Date()) ? stats.today.total || 0 : 0
   $("stat-total").textContent = fmt(total)
-  $("stat-updated").textContent = stats?.updatedAt ? new Date(stats.updatedAt).toLocaleDateString("zh-CN") : "-"
+  $("stat-today").textContent = fmt(todayTotal)
+  $("stat-updated").textContent = fmtShortDate(stats?.updatedAt)
+  $("stat-updated").title = stats?.updatedAt ? new Date(stats.updatedAt).toLocaleString("zh-CN") : ""
   const entries = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 10)
   if (!entries.length) {
     renderRankState(total ? "暂无类型明细数据" : "暂无调用记录，去戳一下机器人试试吧")
@@ -250,6 +269,7 @@ function renderStats(stats) {
 
 function renderStatsError() {
   $("stat-total").textContent = "—"
+  $("stat-today").textContent = "—"
   $("stat-updated").textContent = "-"
   $("rank").innerHTML = `<div class="empty">调用统计暂时获取不到，可能是网络波动或数据文件尚未生成，请稍后刷新重试。</div><button class="btn" id="retry-stats" type="button">重新获取</button>`
   $("retry-stats").onclick = loadStats

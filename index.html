@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQBot 戳一戳图库</title>
+<meta name="description" content="QQ 官方机器人戳一戳图库，提供随机表情包图片索引与使用说明">
+<style>
+  :root { --card: rgba(255,255,255,.055); --line: rgba(255,255,255,.09); --txt: #eef1f8; --sub: #98a3ba; --accent: #7bd3ff; --accent2: #b18cff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--txt);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(70,110,220,.35), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(160,90,255,.25), transparent 55%),
+      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+    background-attachment: fixed;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 44px 18px 70px; }
+  header { text-align: center; padding: 18px 0 8px; }
+  h1 {
+    margin: 0 0 12px; font-size: clamp(30px, 5.4vw, 46px); letter-spacing: 1px; font-weight: 800;
+    background: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--sub); font-size: 14.5px; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 30px 0 26px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(123,211,255,.35); }
+  .card .num { font-size: 28px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .card .label { margin-top: 6px; font-size: 12.5px; color: var(--sub); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 24px;
+    margin-bottom: 22px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  section h2 { margin: 0 0 16px; font-size: 17px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  section h2::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+  .rank { display: grid; gap: 12px; }
+  .rank-row { font-size: 14px; }
+  .rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .rank-name { color: #e8ecf4; }
+  .rank-count { color: var(--sub); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; margin-top: 5px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
+  .empty { color: var(--sub); font-size: 14px; padding: 6px 0; }
+  .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+  .type { background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+  .type:hover { transform: translateY(-2px); border-color: rgba(123,211,255,.4); }
+  .type img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #141827; }
+  .type .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 10px; font-size: 13px; }
+  .type .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .type .cnt { color: var(--sub); font-size: 12px; flex: none; }
+  .doc p { margin: 0 0 10px; color: #cfd6e6; font-size: 14px; line-height: 1.75; }
+  .doc h3 { margin: 18px 0 8px; font-size: 14.5px; color: #fff; }
+  pre {
+    margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; overflow-x: auto;
+    background: #0a0d18; border: 1px solid var(--line);
+    font-size: 12.5px; line-height: 1.7; color: #cfe3ff;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  p code, li code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  .doc ul { margin: 0 0 10px; padding-left: 20px; color: #cfd6e6; font-size: 14px; line-height: 1.8; }
+  footer { margin-top: 34px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+  @media (max-width: 520px) {
+    .wrap { padding-top: 28px; }
+    section { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QQBot 戳一戳图库</h1>
+    <div class="sub">QQ 官方机器人戳一戳图片源 · <a href="https://github.com/huliaiya/poke-pages" target="_blank" rel="noreferrer">huliaiya/poke-pages</a><br>配合 <a href="https://github.com/huliaiya/QQBot-Poke-Plugin" target="_blank" rel="noreferrer">QQBot-Poke-Plugin</a> 使用</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="num" id="stat-total">-</div><div class="label">总调用次数</div></div>
+    <div class="card"><div class="num" id="stat-types">-</div><div class="label">图片类型</div></div>
+    <div class="card"><div class="num" id="stat-files">-</div><div class="label">图片总数</div></div>
+    <div class="card"><div class="num" id="stat-updated">-</div><div class="label">最近更新</div></div>
+  </div>
+
+  <section>
+    <h2>调用排行</h2>
+    <div class="rank" id="rank"><div class="empty">加载中...</div></div>
+  </section>
+
+  <section>
+    <h2>图库预览</h2>
+    <div class="types" id="types"></div>
+  </section>
+
+  <section class="doc">
+    <h2>使用文档</h2>
+    <h3>1. 获取索引</h3>
+    <p>索引文件列出了所有类型与对应图片文件名：</p>
+    <pre><code>GET https://huliaiya.github.io/poke-pages/index.json
+
+{
+  "柴郡猫": ["2825.webp", "1618.webp", ...],
+  "ATRI": ["76.webp", ...],
+  ...
+}</code></pre>
+    <h3>2. 拼接图片地址</h3>
+    <p>图片地址格式为 <code>https://huliaiya.github.io/poke-pages/poke/&lt;类型&gt;/&lt;文件名&gt;</code>，例如：</p>
+    <pre><code>https://huliaiya.github.io/poke-pages/poke/ATRI/76.webp</code></pre>
+    <h3>3. 随机取一张（JavaScript 示例）</h3>
+    <pre><code>const base = "https://huliaiya.github.io/poke-pages"
+const index = await (await fetch(`${base}/index.json`)).json()
+const types = Object.keys(index)
+const type = types[Math.floor(Math.random() * types.length)]
+const file = index[type][Math.floor(Math.random() * index[type].length)]
+const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
+    <h3>4. 在 Yunzai 中使用</h3>
+    <p>安装 <a href="https://github.com/huliaiya/QQBot-Poke-Plugin" target="_blank" rel="noreferrer">QQBot-Poke-Plugin</a>（仅支持 QQ 官方机器人适配器 QQBot-Plugin）：</p>
+    <pre><code>git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugin</code></pre>
+    <ul>
+      <li>配置在 <code>config/QQBot-Poke-Plugin.yaml</code> 或锅巴面板「QQBot 戳一戳」中修改</li>
+      <li><code>mode</code>：<code>image</code> 图片 / <code>text</code> 文本 / <code>mix</code> 图片+文本 / <code>random</code> 随机</li>
+      <li><code>imageType</code>：<code>all</code> 随机类型，或指定类型名</li>
+      <li>有人戳机器人时，会自动从本图库随机取图回复</li>
+    </ul>
+    <p>调用统计由插件自动上报，本页面的「总调用次数」和「调用排行」来自 <code>stats.json</code>。</p>
+  </section>
+
+  <footer>
+    图库来源 <a href="https://cnb.cool/denfenglai/poke" target="_blank" rel="noreferrer">cnb.cool/denfenglai/poke</a> · 戳一戳功能拆分自 Yunzai-DF-Plugin<br>
+    GPL-3.0-only · GitHub Pages 静态托管
+  </footer>
+</div>
+<script>
+const fmt = n => Number(n || 0).toLocaleString("zh-CN")
+const $ = id => document.getElementById(id)
+
+function renderTypes(index) {
+  const grid = $("types")
+  grid.innerHTML = ""
+  for (const type of Object.keys(index)) {
+    const files = index[type] || []
+    const card = document.createElement("div")
+    card.className = "type"
+    card.title = type + "（点击换一张）"
+    const img = document.createElement("img")
+    img.loading = "lazy"
+    img.alt = type
+    const pick = () => {
+      if (!files.length) return
+      img.src = `./poke/${encodeURIComponent(type)}/${encodeURIComponent(files[Math.floor(Math.random() * files.length)])}`
+    }
+    pick()
+    card.onclick = pick
+    const meta = document.createElement("div")
+    meta.className = "meta"
+    meta.innerHTML = `<span class="name"></span><span class="cnt">${files.length}</span>`
+    meta.querySelector(".name").textContent = type
+    card.append(img, meta)
+    grid.appendChild(card)
+  }
+}
+
+function renderStats(stats) {
+  const total = stats?.total || 0
+  const types = stats?.types || {}
+  $("stat-total").textContent = fmt(total)
+  $("stat-updated").textContent = stats?.updatedAt ? new Date(stats.updatedAt).toLocaleDateString("zh-CN") : "-"
+  const rank = $("rank")
+  const entries = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 10)
+  if (!entries.length) {
+    rank.innerHTML = `<div class="empty">暂无调用记录，去戳一下机器人试试吧</div>`
+    return
+  }
+  const max = entries[0][1]
+  rank.innerHTML = entries.map(([name, count]) => `
+    <div class="rank-row">
+      <div class="rank-head"><span class="rank-name"></span><span class="rank-count">${fmt(count)} 次</span></div>
+      <div class="bar"><i style="width:${Math.max(6, Math.round(count / max * 100))}%"></i></div>
+    </div>`).join("")
+  rank.querySelectorAll(".rank-name").forEach((el, i) => { el.textContent = entries[i][0] })
+}
+
+async function main() {
+  try {
+    const indexRes = await fetch("./index.json?t=" + Date.now())
+    const index = await indexRes.json()
+    const typeNames = Object.keys(index)
+    $("stat-types").textContent = fmt(typeNames.length)
+    $("stat-files").textContent = fmt(typeNames.reduce((n, t) => n + (index[t]?.length || 0), 0))
+    renderTypes(index)
+  } catch (e) {
+    $("stat-types").textContent = "-"
+    $("stat-files").textContent = "-"
+  }
+  try {
+    const statsRes = await fetch("./stats.json?t=" + Date.now())
+    if (statsRes.ok) renderStats(await statsRes.json())
+    else renderStats(null)
+  } catch (e) {
+    renderStats(null)
+  }
+}
+main()
+</script>
+</body>
+</html>

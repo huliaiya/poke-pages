@@ -214,35 +214,57 @@
 
   <section class="doc">
     <h2>使用文档</h2>
-    <h3>1. 获取索引</h3>
-    <p>索引文件列出了所有类型与对应图片文件名：</p>
+    <h3>1. 页面怎么用</h3>
+    <ul>
+      <li>顶部统计卡片展示累计调用、今日调用、调用错误率、图片类型数、图片总数、最近更新、页面访问量；背景图每次刷新从 <code>https://t.alcy.cc/mp</code> 随机获取，卡片为自适应深浅色毛玻璃风格。</li>
+      <li>「调用排行」按累计调用次数展示 Top 10。</li>
+      <li>「图库预览」的类型顺序每次打开随机打乱；点击类型卡片查看该类型全部图片；长按（手机按住约 0.5 秒）或右键点击类型卡片/弹窗图片可下载对应图片。</li>
+    </ul>
+    <h3>2. 机器人指令（图片回复）</h3>
+    <ul>
+      <li><code>#戳一戳帮助</code>：发送帮助图（指令列表、当前配置、图库信息）</li>
+      <li><code>#戳一戳统计</code> / <code>#戳一戳调用量</code>：发送统计图（今日/累计/错误率/图库规模/失败次数/累计排行）</li>
+      <li>群聊、私聊里戳一戳机器人时，按配置自动回复随机图片 / 文本 / 图片+文本 / 随机。指令图背景同样每次从 <code>https://t.alcy.cc/mp</code> 实时获取，不缓存。</li>
+    </ul>
+    <h3>3. 在 Yunzai 中使用</h3>
+    <p>安装 <a href="https://github.com/huliaiya/QQBot-Poke-Plugin" target="_blank" rel="noreferrer">QQBot-Poke-Plugin</a>（仅支持 QQ 官方机器人适配器 QQBot-Plugin，SDK 1.0.61+）：</p>
+    <pre><code>git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugin</code></pre>
+    <ul>
+      <li>配置在 <code>config/QQBot-Poke-Plugin.yaml</code> 或锅巴面板「插件配置 → QQBot 戳一戳」中修改</li>
+      <li><code>mode</code>：<code>image</code> 图片 / <code>text</code> 文本 / <code>mix</code> 图片+文本 / <code>random</code> 随机</li>
+      <li><code>imageType</code>：<code>all</code> 随机类型，或指定单个类型（如 <code>柴郡猫</code>、<code>furry</code>）</li>
+      <li><code>imageBlack</code>：随机类型排除列表；<code>textMode</code>：<code>hitokoto</code> 一言 / <code>list</code> 自定义文本</li>
+      <li><code>statsApi</code>：统计上报服务地址（见第 6 节），填了就不需要 GitHub token</li>
+    </ul>
+    <h3>4. 图库 API</h3>
+    <p>索引文件列出所有类型与对应图片文件名：</p>
     <pre><code>GET https://huliaiya.github.io/poke-pages/index.json
 
 {
   "柴郡猫": ["2825.webp", "1618.webp", ...],
   "ATRI": ["76.webp", ...],
+  "furry": ["1.webp", ...],
   ...
 }</code></pre>
-    <h3>2. 拼接图片地址</h3>
     <p>图片地址格式为 <code>https://huliaiya.github.io/poke-pages/poke/&lt;类型&gt;/&lt;文件名&gt;</code>，例如：</p>
     <pre><code>https://huliaiya.github.io/poke-pages/poke/ATRI/76.webp</code></pre>
-    <h3>3. 随机取一张（JavaScript 示例）</h3>
+    <h3>5. 随机取一张（JavaScript 示例）</h3>
     <pre><code>const base = "https://huliaiya.github.io/poke-pages"
 const index = await (await fetch(`${base}/index.json`)).json()
 const types = Object.keys(index)
 const type = types[Math.floor(Math.random() * types.length)]
 const file = index[type][Math.floor(Math.random() * index[type].length)]
 const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
-    <h3>4. 在 Yunzai 中使用</h3>
-    <p>安装 <a href="https://github.com/huliaiya/QQBot-Poke-Plugin" target="_blank" rel="noreferrer">QQBot-Poke-Plugin</a>（仅支持 QQ 官方机器人适配器 QQBot-Plugin）：</p>
-    <pre><code>git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugin</code></pre>
+    <h3>6. 统计与运行架构</h3>
+    <p>整个系统三端解耦，公开仓库和插件配置中都不持有 GitHub token：</p>
     <ul>
-      <li>配置在 <code>config/QQBot-Poke-Plugin.yaml</code> 或锅巴面板「QQBot 戳一戳」中修改</li>
-      <li><code>mode</code>：<code>image</code> 图片 / <code>text</code> 文本 / <code>mix</code> 图片+文本 / <code>random</code> 随机</li>
-      <li><code>imageType</code>：<code>all</code> 随机类型，或指定类型名</li>
-      <li>群聊、私聊里戳机器人时，都会自动从本图库随机取图回复</li>
+      <li><b>QQ 事件</b>：QQ 官方机器人推送戳一戳事件 → 服务器 Yunzai 容器中的 QQBot-Plugin 转成 <code>notice.group.poke</code> / <code>notice.friend.poke</code> → QQBot-Poke-Plugin 处理并回复。</li>
+      <li><b>图片源</b>：GitHub Pages 静态图库（55 个类型、5,780 张 webp）。插件先自行下载图片 Buffer（超时/重试/双源/校验/换图）再发送，避免加载失败。</li>
+      <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量。</li>
+      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。直接访问静态图片不计入统计；直接向 <code>/report</code> 或 <code>/pv</code> 发请求会计入（当前公开接口未鉴权）。</li>
+      <li><b>凭证</b>：插件只配置 <code>statsApi</code> URL，无 token；Worker 纯 KV 运行，不调用 GitHub API。</li>
     </ul>
-    <p>调用统计由插件上报到 Cloudflare Worker（KV 存储）：<code>total</code>/<code>types</code> 为累计数据，「调用排行」按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。若统计暂时获取不到，可稍后刷新重试。</p>
+    <p>若统计暂时获取不到，可稍后刷新重试。</p>
   </section>
 
   <footer>

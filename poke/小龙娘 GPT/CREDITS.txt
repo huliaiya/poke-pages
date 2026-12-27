@@ -1,0 +1,183 @@
+小龙娘 GPT · 160 张原图（个人聊天收藏）
+
+算力少女 · 动态表情包馆 · XTer / XTerStudio
+https://x-t-e-r.github.io/compute-girls-stickers/
+https://github.com/X-T-E-R/compute-girls-stickers
+「算力少女」由 XTer (XTerStudio) 整理制作，仅供个人日常聊天与非商业原样署名分享；严禁商业售卖、付费套壳、二次魔改洗稿或用于 AI 训练。衍生动图采用 CC BY-NC-ND 4.0（上游 CC BY-NC-SA 4.0 角色依原协议兼容）；原设署名归属上善无形（B站 UID 4456176）、ZipZipPipe（B站 UID 4168597）及对应官方权利方。
+代码 AGPL-3.0 © XTer · 素材 CC BY-NC-ND 4.0（上游兼容 CC BY-NC-SA 4.0）· 原设署名：上善无形(UID 4456176) / ZipZipPipe(UID 4168597)
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://github.com/X-T-E-R/compute-girls-stickers/blob/main/ASSETS_LICENSE.md
+原设署名：ZipZipPipe（B站 UID 4168597 / Pixiv 18604994），非商业同人二创，保留原画师署名
+
+《今天发什么》· secmon0201
+https://secmon0201.github.io/emote-atlas/
+https://github.com/secmon0201/emote-atlas
+非官方同人图，原图未修改，角色及相关标识归各自权利人所有。
+
+《四个 AI 的表情包日常》· aa0398627ms-boop
+https://github.com/aa0398627ms-boop/ai-chibi-stickers
+CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+原图未修改。
+
+文件与来源编号：
+01 日常回复/01 稳稳接住.gif  |  算力少女 · GD-V1/01_catch_you
+01 日常回复/02 包我身上.gif  |  算力少女 · GD-V1/02_leave_to_me
+01 日常回复/03 收到！.gif  |  算力少女 · GD-V1/04_continue_scroll
+01 日常回复/04 让我想想.gif  |  算力少女 · GD-V1/07_let_me_think
+01 日常回复/05 谢谢啦.gif  |  算力少女 · GD-V1/05_paint_magic
+01 日常回复/06 OK啦.gif  |  算力少女 · GD-V1/06_aligned_ok
+01 日常回复/07 马上到.gif  |  算力少女 · GD-V1/09_fly_rush
+01 日常回复/08 淡定.gif  |  算力少女 · GD-V1/10_tea_elder
+01 日常回复/09 开心起飞.gif  |  算力少女 · GD-V1/12_happy_flutter
+01 日常回复/10 拜拜.gif  |  算力少女 · GD-V1/16_fly_bye
+01 日常回复/11 做个好梦.gif  |  算力少女 · GD-V2/06_treasure_sleep
+01 日常回复/12 确实.gif  |  算力少女 · GD-V3/03_indeed_nod
+01 日常回复/13 干得漂亮.gif  |  算力少女 · GD-V3/08_well_done
+01 日常回复/14 晚安.gif  |  算力少女 · GD-V3/16_sleep_moon
+01 日常回复/15 我撑腰.gif  |  算力少女 · DR-V4/01_boss_has_your_back
+01 日常回复/16 满血复活.gif  |  算力少女 · DR-V4/02_full_hp_revive
+01 日常回复/17 稳了.gif  |  算力少女 · DR-V4/03_got_this_locked
+01 日常回复/18 准了.gif  |  算力少女 · DR-V4/10_golden_stamp_ok
+01 日常回复/19 给你发奖.gif  |  算力少女 · DR-V4/13_dragon_pat_back
+01 日常回复/20 晚安啦.gif  |  算力少女 · DR-V6/05_sweet_dreams
+01 日常回复/21 乖巧鼓掌.gif  |  算力少女 · DR-V6/14_soft_applause
+01 日常回复/22 靠谱点赞.gif  |  算力少女 · TRI-V1/04_gpt_anchor_carry
+01 日常回复/23 你好，我在.png  |  今天发什么 · Y071_1
+01 日常回复/24 你慢慢说.png  |  今天发什么 · Y071_3
+01 日常回复/25 这边建议.png  |  今天发什么 · Y071_4
+01 日常回复/26 请稍等.png  |  今天发什么 · Y071_6
+01 日常回复/27 你指哪个.png  |  今天发什么 · Y073_2
+01 日常回复/28 我记住了.png  |  今天发什么 · Y073_4
+01 日常回复/29 给点提示.png  |  今天发什么 · Y073_5
+01 日常回复/30 我在听.png  |  今天发什么 · Y074_1
+01 日常回复/31 嗯哼.png  |  今天发什么 · Y074_2
+01 日常回复/32 谢谢你呀.png  |  今天发什么 · Y074_8
+01 日常回复/33 知错就好.png  |  今天发什么 · Y075_7
+01 日常回复/34 成交.png  |  今天发什么 · Y075_8
+01 日常回复/35 下次再玩.png  |  今天发什么 · Y075_9
+01 日常回复/36 好的呢.png  |  今天发什么 · V004
+01 日常回复/37 那当然.png  |  今天发什么 · V005
+01 日常回复/38 收到.png  |  四个 AI 的表情包日常 · GPT-001-收到.png
+01 日常回复/39 欢迎回家.png  |  四个 AI 的表情包日常 · GPT-006-欢迎回家.png
+01 日常回复/40 这把有了.png  |  四个 AI 的表情包日常 · GPT-008-这把有了.png
+02 撒娇贴贴/01 给你比心.gif  |  算力少女 · GD-V3/06_tail_heart_dragon
+02 撒娇贴贴/02 求摸头.gif  |  算力少女 · GD-V3/07_touch_horn
+02 撒娇贴贴/03 蹭蹭.gif  |  算力少女 · DR-V6/02_nuzzle_horn
+02 撒娇贴贴/04 才没害羞.gif  |  算力少女 · DR-V6/03_tsundere_blush
+02 撒娇贴贴/05 比心贴贴.gif  |  算力少女 · GD-V1/14_head_pat_horn
+02 撒娇贴贴/06 给点嘛.gif  |  算力少女 · GD-V2/05_give_some
+02 撒娇贴贴/07 害羞.gif  |  算力少女 · GD-V3/14_hug_pillow_shy
+02 撒娇贴贴/08 快顺顺毛.gif  |  算力少女 · DR-V6/01_pet_my_hair
+02 撒娇贴贴/09 暖呼呼的.gif  |  算力少女 · DR-V6/04_warm_pillow
+02 撒娇贴贴/10 哄哄人家.gif  |  算力少女 · DR-V6/06_coax_me
+02 撒娇贴贴/11 抱尾害羞.gif  |  算力少女 · DR-V6/07_tail_hug_shy
+02 撒娇贴贴/12 遮脸偷看.gif  |  算力少女 · DR-V6/08_wing_peek
+02 撒娇贴贴/13 扑棱开心.gif  |  算力少女 · DR-V6/10_happy_wing_flap
+02 撒娇贴贴/14 送星星瓶.gif  |  算力少女 · DR-V6/11_gift_star_jar
+02 撒娇贴贴/15 求求啦.gif  |  算力少女 · DR-V6/12_sleeve_tug
+02 撒娇贴贴/16 窝被暖手.gif  |  算力少女 · DR-V6/13_blanket_curl
+02 撒娇贴贴/17 软萌鼓腮.gif  |  算力少女 · DR-V6/15_cheek_puff_cute
+02 撒娇贴贴/18 转圈卖萌.gif  |  算力少女 · DR-V6/16_twirl_dress
+02 撒娇贴贴/19 躲在翅膀里.png  |  今天发什么 · Y072_3
+02 撒娇贴贴/20 你的礼物.png  |  今天发什么 · Y072_5
+02 撒娇贴贴/21 回个吻.png  |  今天发什么 · Y072_8
+02 撒娇贴贴/22 给你抱抱.png  |  今天发什么 · Y073_7
+02 撒娇贴贴/23 突然心动.png  |  今天发什么 · Y074_4
+02 撒娇贴贴/24 不许欺负我.png  |  今天发什么 · Y074_5
+02 撒娇贴贴/25 消消气.png  |  今天发什么 · Y074_7
+02 撒娇贴贴/26 给你小心心.png  |  今天发什么 · Y074_9
+02 撒娇贴贴/27 别夸了.png  |  今天发什么 · V016
+02 撒娇贴贴/28 我给你撑腰.png  |  四个 AI 的表情包日常 · GPT-003-我给你撑腰.png
+03 打工摸鱼/01 拒绝加班.gif  |  算力少女 · DR-V5/03_no_overtime
+03 打工摸鱼/02 又画大饼.gif  |  算力少女 · DR-V5/05_boss_empty_pie
+03 打工摸鱼/03 摸鱼喝茶.gif  |  算力少女 · DR-V5/06_slacking_tea
+03 打工摸鱼/04 飞奔下班.gif  |  算力少女 · DR-V5/14_weekend_flight
+03 打工摸鱼/05 脑子空了.gif  |  算力少女 · GD-V1/03_quota_derp
+03 打工摸鱼/06 歇会儿.gif  |  算力少女 · GD-V1/08_take_break
+03 打工摸鱼/07 别催啦.gif  |  算力少女 · GD-V3/05_dont_rush
+03 打工摸鱼/08 溜了溜了.gif  |  算力少女 · GD-V3/09_fly_escape
+03 打工摸鱼/09 加载中….gif  |  算力少女 · DR-V4/06_one_sec_derp
+03 打工摸鱼/10 响指搞定.gif  |  算力少女 · DR-V4/14_horned_wink_snap
+03 打工摸鱼/11 盘尾小憩.gif  |  算力少女 · DR-V4/16_cloud_coil_rest
+03 打工摸鱼/12 记小本本.gif  |  算力少女 · DR-V5/01_meeting_notes
+03 打工摸鱼/13 熬夜改稿.gif  |  算力少女 · DR-V5/02_late_revision
+03 打工摸鱼/14 准点打卡.gif  |  算力少女 · DR-V5/04_punctual_punch
+03 打工摸鱼/15 周一低电.gif  |  算力少女 · DR-V5/07_monday_drain
+03 打工摸鱼/16 突然被叫.gif  |  算力少女 · DR-V5/08_urgent_ping
+03 打工摸鱼/17 端杯提神.gif  |  算力少女 · DR-V5/09_desk_coffee
+03 打工摸鱼/18 暗中观察.gif  |  算力少女 · DR-V5/10_sneak_glance
+03 打工摸鱼/19 盖章交差.gif  |  算力少女 · DR-V5/11_file_approved
+03 打工摸鱼/20 气鼓鼓.gif  |  算力少女 · DR-V5/12_wing_fan_cool
+03 打工摸鱼/21 工位补觉.gif  |  算力少女 · DR-V5/13_office_chair_nap
+03 打工摸鱼/22 揉太阳穴.gif  |  算力少女 · DR-V5/15_headache_rub
+03 打工摸鱼/23 偷藏零食.gif  |  算力少女 · DR-V5/16_snack_drawer
+03 打工摸鱼/24 还在排队.png  |  今天发什么 · Y071_2
+03 打工摸鱼/25 给个好评吧.png  |  今天发什么 · Y071_7
+03 打工摸鱼/26 就一颗星吗.png  |  今天发什么 · Y071_8
+03 打工摸鱼/27 客服下线.png  |  今天发什么 · Y071_9
+03 打工摸鱼/28 勿扰模式.png  |  今天发什么 · Y072_9
+03 打工摸鱼/29 消息好多.png  |  今天发什么 · Y073_1
+03 打工摸鱼/30 还在加载.png  |  今天发什么 · Y073_3
+03 打工摸鱼/31 有个好主意.png  |  今天发什么 · Y073_6
+03 打工摸鱼/32 休眠中.png  |  今天发什么 · Y073_8
+03 打工摸鱼/33 又来活了.png  |  今天发什么 · Y073_9
+03 打工摸鱼/34 我先重启.png  |  今天发什么 · Y074_6
+03 打工摸鱼/35 系统过载.png  |  今天发什么 · V006
+03 打工摸鱼/36 交卷瞬间.png  |  四个 AI 的表情包日常 · GPT-007-交卷瞬间.png
+04 干饭投喂/01 真香.gif  |  算力少女 · GD-V2/07_so_yummy
+04 干饭投喂/02 吃撑了.gif  |  算力少女 · GD-V2/10_full_belly_dragon
+04 干饭投喂/03 干杯.gif  |  算力少女 · GD-V2/12_cheers_goblet
+04 干饭投喂/04 护食.gif  |  算力少女 · GD-V2/14_hide_hoard
+04 干饭投喂/05 捧热可可.gif  |  算力少女 · DR-V6/09_warm_cocoa
+04 干饭投喂/06 下午茶时间.png  |  今天发什么 · Y072_6
+04 干饭投喂/07 甜品优先.png  |  今天发什么 · Y072_7
+04 干饭投喂/08 闻到糖了.png  |  今天发什么 · Y075_2
+04 干饭投喂/09 我也想吃.png  |  今天发什么 · Y075_4
+04 干饭投喂/10 续一口.png  |  今天发什么 · V017
+04 干饭投喂/11 续命奶茶.png  |  四个 AI 的表情包日常 · GPT-002-续命奶茶.png
+05 吐槽整活/01 得加钱.gif  |  算力少女 · GD-V2/03_pay_extra
+05 吐槽整活/02 先叠个甲.gif  |  算力少女 · GD-V3/01_armor_shield
+05 吐槽整活/03 急了急了.gif  |  算力少女 · GD-V3/04_u_mad
+05 吐槽整活/04 驳回.gif  |  算力少女 · GD-V3/10_cross_arms_no
+05 吐槽整活/05 ？.gif  |  算力少女 · GD-V1/11_question_horn
+05 吐槽整活/06 趴着看.gif  |  算力少女 · GD-V1/13_tail_wag_lie
+05 吐槽整活/07 晕乎乎.gif  |  算力少女 · GD-V1/15_dizzy_overload
+05 吐槽整活/08 才没有！.gif  |  算力少女 · GD-V2/01_not_fat_dragon
+05 吐槽整活/09 暴富.gif  |  算力少女 · GD-V2/02_hug_gold
+05 吐槽整活/10 燃尽了.gif  |  算力少女 · GD-V2/04_compute_burn
+05 吐槽整活/11 空空如也.gif  |  算力少女 · GD-V2/08_wallet_empty
+05 吐槽整活/12 归我啦.gif  |  算力少女 · GD-V2/09_redpack_snatch
+05 吐槽整活/13 眼冒金光.gif  |  算力少女 · GD-V2/11_gem_stare
+05 吐槽整活/14 奶凶咆哮.gif  |  算力少女 · GD-V2/13_dragon_roar_cute
+05 吐槽整活/15 瞳孔地震.gif  |  算力少女 · GD-V2/15_shock_bill
+05 吐槽整活/16 开心撒币.gif  |  算力少女 · GD-V2/16_coin_shower
+05 吐槽整活/17 并非如此.gif  |  算力少女 · GD-V3/02_actually_glass
+05 吐槽整活/18 凝视.gif  |  算力少女 · GD-V3/11_dragon_stare
+05 吐槽整活/19 前排吃瓜.gif  |  算力少女 · GD-V3/12_popcorn_wing
+05 吐槽整活/20 甩尾抗议.gif  |  算力少女 · GD-V3/13_tail_slap
+05 吐槽整活/21 汗流浃背.gif  |  算力少女 · GD-V3/15_sweat_fan_dragon
+05 吐槽整活/22 带飞全场.gif  |  算力少女 · DR-V4/04_carry_the_team
+05 吐槽整活/23 全场最佳.gif  |  算力少女 · DR-V4/05_version_upgrade
+05 吐槽整活/24 摇尾得意.gif  |  算力少女 · DR-V4/07_tail_wag_smug
+05 吐槽整活/25 全收了.gif  |  算力少女 · DR-V4/08_claim_all_tasks
+05 吐槽整活/26 墨镜大佬.gif  |  算力少女 · DR-V4/09_cool_shades_snap
+05 吐槽整活/27 气场全开.gif  |  算力少女 · DR-V4/11_cape_flutter_pro
+05 吐槽整活/28 宝座坐镇.gif  |  算力少女 · DR-V4/12_throne_lounge
+05 吐槽整活/29 计划通.gif  |  算力少女 · DR-V4/15_treasure_map_plan
+05 吐槽整活/30 服不服.gif  |  算力少女 · ALL-V1/03_dragon_yixia
+05 吐槽整活/31 过来呀.gif  |  算力少女 · ALL-V1/11_dragon_come_here
+05 吐槽整活/32 先叠甲.gif  |  算力少女 · TRI-V1/03_gpt_armor_stack
+05 吐槽整活/33 防御一下.png  |  今天发什么 · Y071_5
+05 吐槽整活/34 要孵化了.png  |  今天发什么 · Y072_1
+05 吐槽整活/35 怎么是你.png  |  今天发什么 · Y072_2
+05 吐槽整活/36 守着小金库.png  |  今天发什么 · Y072_4
+05 吐槽整活/37 我没听懂.png  |  今天发什么 · Y074_3
+05 吐槽整活/38 我来接招.png  |  今天发什么 · Y075_1
+05 吐槽整活/39 没钥匙怎么开.png  |  今天发什么 · Y075_3
+05 吐槽整活/40 证据在这儿.png  |  今天发什么 · Y075_5
+05 吐槽整活/41 小小惩罚.png  |  今天发什么 · Y075_6
+05 吐槽整活/42 优雅，太优雅了.png  |  今天发什么 · A04
+05 吐槽整活/43 你变了.png  |  今天发什么 · V018
+05 吐槽整活/44 风好大呀.png  |  四个 AI 的表情包日常 · GPT-004-风好大呀.png
+05 吐槽整活/45 笑到掉线.png  |  四个 AI 的表情包日常 · GPT-005-笑到掉线.png

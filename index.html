@@ -99,7 +99,8 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .sub { color: var(--sub); font-size: 14.5px; line-height: 1.7; }
-  .cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 30px 0 26px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 30px 0 26px; }
+  .card.group-start { margin-top: 8px; }
   .stats-note { margin: -12px 0 18px; color: var(--sub); font-size: 12.5px; line-height: 1.6; }
   .card {
     min-width: 0; overflow: hidden;
@@ -194,13 +195,13 @@
   </header>
 
   <div class="cards">
-    <div class="card"><div class="num" id="stat-total">-</div><div class="label">总调用次数（累计）</div></div>
-    <div class="card"><div class="num" id="stat-today">-</div><div class="label">今日调用次数</div></div>
     <div class="card"><div class="num" id="stat-error">-</div><div class="label">调用错误率</div></div>
-    <div class="card"><div class="num" id="stat-types">-</div><div class="label">图片类型</div></div>
-    <div class="card"><div class="num" id="stat-files">-</div><div class="label">图片总数</div></div>
+    <div class="card"><div class="num" id="stat-today">-</div><div class="label">今日调用次数</div></div>
+    <div class="card"><div class="num" id="stat-total">-</div><div class="label">累计调用次数</div></div>
+    <div class="card group-start"><div class="num" id="stat-files">-</div><div class="label">图片总数</div></div>
+    <div class="card"><div class="num" id="stat-types">-</div><div class="label">图片类型数</div></div>
+    <div class="card group-start"><div class="num" id="stat-pv">-</div><div class="label">页面访问量</div></div>
     <div class="card"><div class="num date" id="stat-updated">-</div><div class="label">最近更新</div></div>
-    <div class="card"><div class="num" id="stat-pv">-</div><div class="label">页面访问量</div></div>
   </div>
   <div class="stats-note">注：被戳统计为每个用户、每个插件本地存储，不会上传。</div>
 
@@ -219,7 +220,7 @@
     <h2>使用文档</h2>
     <h3>1. 页面怎么用</h3>
     <ul>
-      <li>顶部统计卡片展示累计调用、今日调用、调用错误率、图片类型数、图片总数、最近更新、页面访问量；背景图每次刷新从 <code>https://t.alcy.cc/mp</code> 随机获取，卡片为自适应深浅色毛玻璃风格。</li>
+      <li>顶部统计卡片依次展示调用错误率、今日调用次数、累计调用次数、图片总数、图片类型数、页面访问量和最近更新；背景图每次刷新从 <code>https://t.alcy.cc/mp</code> 随机获取，卡片为自适应深浅色毛玻璃风格。</li>
       <li>「调用排行」按累计调用次数展示 Top 10。</li>
       <li>「图库预览」的类型顺序每次打开随机打乱；点击类型卡片查看该类型全部图片；长按（手机按住约 0.5 秒）或右键点击类型卡片/弹窗图片可下载对应图片。</li>
     </ul>

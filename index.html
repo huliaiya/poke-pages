@@ -263,9 +263,9 @@ const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)
     <p>整个系统三端解耦，公开仓库和插件配置中都不持有 GitHub token：</p>
     <ul>
       <li><b>QQ 事件</b>：QQ 官方机器人推送戳一戳事件 → 服务器 Yunzai 容器中的 QQBot-Plugin 转成 <code>notice.group.poke</code> / <code>notice.friend.poke</code> → QQBot-Poke-Plugin 处理并回复。</li>
-      <li><b>图片源</b>：GitHub Pages 静态图库（59 个类型、6,601 张：webp / gif / png）。插件先自行下载图片 Buffer（超时/重试/双源/校验/换图）再发送，避免加载失败。</li>
+      <li><b>图片源</b>：GitHub Pages 静态图库（63 个类型、7,301 张：webp / gif / png）。插件先自行下载图片 Buffer（超时/重试/双源/校验/换图）再发送，避免加载失败。</li>
       <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量。</li>
-      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问静态图片不计入统计；直接向 <code>/report</code> 或 <code>/pv</code> 发请求会计入（当前公开接口未鉴权）。</li>
+      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问静态图片不计入统计；<code>/report</code> 需插件密钥鉴权，外部直接调用不计；<code>/pv</code> 仅统计图库页面发起的访问。</li>
       <li><b>凭证</b>：插件只配置 <code>statsApi</code> URL，无 token；Worker 纯 KV 运行，不调用 GitHub API。</li>
     </ul>
     <p>若统计暂时获取不到，可稍后刷新重试。</p>

@@ -98,7 +98,6 @@
     background: var(--title-grad);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .sub { color: var(--sub); font-size: 14.5px; line-height: 1.7; }
   .cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 30px 0 26px; }
   .card.group-start { margin-top: 8px; }
   .stats-note { margin: -12px 0 18px; color: var(--sub); font-size: 12.5px; line-height: 1.6; }
@@ -191,7 +190,6 @@
 <div class="wrap">
   <header>
     <h1>huli 图库</h1>
-    <div class="sub">QQ 官方机器人戳一戳图片源 · <a href="https://github.com/huliaiya/poke-pages" target="_blank" rel="noreferrer">huliaiya/poke-pages</a><br>配合 <a href="https://github.com/huliaiya/QQBot-Poke-Plugin" target="_blank" rel="noreferrer">QQBot-Poke-Plugin</a> 使用</div>
   </header>
 
   <div class="cards">
@@ -252,20 +250,30 @@
 }</code></pre>
     <p>图片地址格式为 <code>https://huliaiya.github.io/poke-pages/poke/&lt;类型&gt;/&lt;文件名&gt;</code>，例如：</p>
     <pre><code>https://huliaiya.github.io/poke-pages/poke/ATRI/76.webp</code></pre>
+    <p>脚本取图后可 POST 计次接口，每次 +1 计入「调用次数」（公开接口，和页面访问量一样无需密钥）：</p>
+    <pre><code>POST https://poke-stats.huliaiya.icu/call
+Content-Type: application/json
+
+{"type": "柴郡猫"}   # type 可省略，省略时只计总调用次数</code></pre>
     <h3>5. 随机取一张（JavaScript 示例）</h3>
     <pre><code>const base = "https://huliaiya.github.io/poke-pages"
 const index = await (await fetch(`${base}/index.json`)).json()
 const types = Object.keys(index)
 const type = types[Math.floor(Math.random() * types.length)]
 const file = index[type][Math.floor(Math.random() * index[type].length)]
-const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
+const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`
+await fetch("https://poke-stats.huliaiya.icu/call", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ type }),
+})</code></pre>
     <h3>6. 统计与运行架构</h3>
     <p>整个系统三端解耦，公开仓库和插件配置中都不持有 GitHub token：</p>
     <ul>
       <li><b>QQ 事件</b>：QQ 官方机器人推送戳一戳事件 → 服务器 Yunzai 容器中的 QQBot-Plugin 转成 <code>notice.group.poke</code> / <code>notice.friend.poke</code> → QQBot-Poke-Plugin 处理并回复。</li>
       <li><b>图片源</b>：GitHub Pages 静态图库（63 个类型、7,301 张：webp / gif / png）。插件先自行下载图片 Buffer（超时/重试/双源/校验/换图）再发送，避免加载失败。</li>
-      <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量。</li>
-      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问静态图片不计入统计；<code>/report</code> 需插件密钥鉴权，外部直接调用不计；<code>/pv</code> 仅统计图库页面发起的访问。</li>
+      <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量；外部脚本取图后 POST <code>/call</code> 计入调用次数。</li>
+      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问静态图片不计入统计；插件通过 <code>/report</code> 上报（需密钥）；外部脚本可 POST <code>/call</code> 计入调用次数（公开接口，每次 +1）；<code>/pv</code> 仅统计图库页面发起的访问。</li>
       <li><b>凭证</b>：插件只配置 <code>statsApi</code> URL，无 token；Worker 纯 KV 运行，不调用 GitHub API。</li>
     </ul>
     <p>若统计暂时获取不到，可稍后刷新重试。</p>

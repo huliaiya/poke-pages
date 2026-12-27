@@ -198,6 +198,7 @@
     <div class="card"><div class="num" id="stat-types">-</div><div class="label">图片类型</div></div>
     <div class="card"><div class="num" id="stat-files">-</div><div class="label">图片总数</div></div>
     <div class="card"><div class="num date" id="stat-updated">-</div><div class="label">最近更新</div></div>
+    <div class="card"><div class="num" id="stat-pv">-</div><div class="label">页面访问量</div></div>
   </div>
 
   <section>
@@ -241,7 +242,7 @@ const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)
       <li><code>imageType</code>：<code>all</code> 随机类型，或指定类型名</li>
       <li>群聊、私聊里戳机器人时，都会自动从本图库随机取图回复</li>
     </ul>
-    <p>调用统计由插件自动上报：<code>total</code>/<code>types</code> 为累计数据，「调用排行」按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。若统计暂时获取不到，可稍后刷新重试。</p>
+    <p>调用统计由插件上报到 Cloudflare Worker（KV 存储）：<code>total</code>/<code>types</code> 为累计数据，「调用排行」按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。若统计暂时获取不到，可稍后刷新重试。</p>
   </section>
 
   <footer>
@@ -444,11 +445,22 @@ function renderStatsError() {
 async function loadStats() {
   renderRankState("统计加载中...")
   try {
-    const res = await fetch("./stats.json?t=" + Date.now(), { cache: "no-store" })
+    const res = await fetch("https://poke-stats.huliaiya.icu/stats?t=" + Date.now(), { cache: "no-store" })
     if (!res.ok) throw new Error("HTTP " + res.status)
     renderStats(await res.json())
   } catch (err) {
     renderStatsError()
+  }
+}
+
+async function loadPV() {
+  try {
+    const res = await fetch("https://poke-stats.huliaiya.icu/pv", { method: "POST", cache: "no-store" })
+    if (!res.ok) throw new Error("HTTP " + res.status)
+    const d = await res.json()
+    if (d && d.ok) $("stat-pv").textContent = fmt(d.views)
+  } catch (err) {
+    $("stat-pv").textContent = "-"
   }
 }
 
@@ -489,6 +501,7 @@ function loadBackground() {
 loadBackground()
 loadIndex()
 loadStats()
+loadPV()
 </script>
 </body>
 </html>

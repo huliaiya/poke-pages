@@ -34,6 +34,7 @@
       radial-gradient(800px 500px at 90% 0%, rgba(130,200,255,.25), transparent 55%),
       linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
     --title-grad: linear-gradient(92deg, #7bd3ff 0%, #a8e1ff 55%, #d9f3ff 100%);
+    --rainbow: linear-gradient(90deg, hsl(calc(var(--hue, 0deg) + 0deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 45deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 90deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 135deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 180deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 225deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 270deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 315deg), 90%, 68%), hsl(calc(var(--hue, 0deg) + 360deg), 90%, 68%));
   }
   @media (prefers-color-scheme: light) {
     :root {
@@ -63,6 +64,7 @@
         radial-gradient(800px 500px at 90% 0%, rgba(125,211,252,.22), transparent 55%),
         linear-gradient(180deg, #f6f9ff 0%, #eef2f9 100%);
       --title-grad: linear-gradient(92deg, #2563eb 0%, #3b82f6 55%, #38bdf8 100%);
+      --rainbow: linear-gradient(90deg, hsl(calc(var(--hue, 0deg) + 0deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 45deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 90deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 135deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 180deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 225deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 270deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 315deg), 90%, 46%), hsl(calc(var(--hue, 0deg) + 360deg), 90%, 46%));
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -192,6 +194,17 @@
     .modal { padding: 0; }
     .modal-panel { width: 100%; height: 100%; max-height: none; border-radius: 0; border: none; }
   }
+  /* 彩色字体：标题、数字、标签、排行、类型名、文档、页脚统一彩虹渐变（色相随访问随机） */
+  h1, section h2, .card .num, .card .label, .rank-name, .rank-count, .type .name, .type .cnt,
+  .doc h3, .doc p, .doc li, .empty, .stats-note, footer, .modal-title, .btn, .modal-close {
+    background-image: var(--rainbow);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+  p code, li code { color: var(--txt-strong); -webkit-text-fill-color: var(--txt-strong); }
+  a { -webkit-text-fill-color: currentColor; }
 </style>
 </head>
 <body>
@@ -259,23 +272,22 @@
 }</code></pre>
     <p>图片地址格式为 <code>https://huliaiya.github.io/poke-pages/poke/&lt;类型&gt;/&lt;文件名&gt;</code>，例如：</p>
     <pre><code>https://huliaiya.github.io/poke-pages/poke/ATRI/76.webp</code></pre>
-    <p>脚本取图后可 POST 计次接口，每次 +1 计入「调用次数」（公开接口，和页面访问量一样无需密钥）：</p>
+    <p>脚本取图时可走计次接口，每次 +1 计入「调用次数」（公开接口，和页面访问量一样无需密钥）：</p>
     <pre><code>POST https://poke-stats.huliaiya.icu/call
 Content-Type: application/json
 
-{"type": "柴郡猫"}   # type 可省略，省略时只计总调用次数</code></pre>
+{"type": "柴郡猫"}   # type 可省略，省略时只计总调用次数
+
+GET https://poke-stats.huliaiya.icu/call          # 打开链接也会 +1
+GET https://poke-stats.huliaiya.icu/img/&lt;类型&gt;/&lt;文件名&gt;  # +1 后 302 跳转到原图</code></pre>
     <h3>5. 随机取一张（JavaScript 示例）</h3>
     <pre><code>const base = "https://huliaiya.github.io/poke-pages"
 const index = await (await fetch(`${base}/index.json`)).json()
 const types = Object.keys(index)
 const type = types[Math.floor(Math.random() * types.length)]
 const file = index[type][Math.floor(Math.random() * index[type].length)]
-const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`
-await fetch("https://poke-stats.huliaiya.icu/call", {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({ type }),
-})</code></pre>
+// 用计次接口取图：会计入调用次数并 302 到原图
+const url = `https://poke-stats.huliaiya.icu/img/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
     <h3>6. 统计与运行架构</h3>
     <p>整个系统三端解耦，公开仓库和插件配置中都不持有 GitHub token：</p>
     <ul>

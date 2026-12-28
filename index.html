@@ -261,8 +261,8 @@
       <li><code>statsApi</code>：统计上报服务地址（见第 6 节），填了就不需要 GitHub token</li>
     </ul>
     <h3>4. 图库 API</h3>
-    <p>索引文件列出所有类型与对应图片文件名：</p>
-    <pre><code>GET https://huliaiya.github.io/poke-pages/index.json
+    <p>接口地址都用统计入口 <code>https://poke-stats.huliaiya.icu</code>，每次调用都会 +1 计入「调用次数」（公开接口，和页面访问量一样无需密钥）。索引文件列出所有类型与对应图片文件名：</p>
+    <pre><code>GET https://poke-stats.huliaiya.icu/index.json
 
 {
   "柴郡猫": ["2825.webp", "1618.webp", ...],
@@ -270,31 +270,29 @@
   "furry": ["1.webp", ...],
   ...
 }</code></pre>
-    <p>图片地址格式为 <code>https://huliaiya.github.io/poke-pages/poke/&lt;类型&gt;/&lt;文件名&gt;</code>，例如：</p>
-    <pre><code>https://huliaiya.github.io/poke-pages/poke/ATRI/76.webp</code></pre>
-    <p>脚本取图时可走计次接口，每次 +1 计入「调用次数」（公开接口，和页面访问量一样无需密钥）：</p>
-    <pre><code>POST https://poke-stats.huliaiya.icu/call
+    <p>图片地址格式为 <code>https://poke-stats.huliaiya.icu/poke/&lt;类型&gt;/&lt;文件名&gt;</code>（每次调用 +1 后 302 跳转到 GitHub Pages 原图，也可写成 <code>/img/&lt;类型&gt;/&lt;文件名&gt;</code>），例如：</p>
+    <pre><code>https://poke-stats.huliaiya.icu/poke/ATRI/76.webp</code></pre>
+    <p>直接访问 GitHub Pages 原图（<code>https://huliaiya.github.io/poke-pages/poke/...</code>）不计入调用次数。只上报调用次数、不取图时可用：</p>
+    <pre><code>GET  https://poke-stats.huliaiya.icu/call          # 打开链接也会 +1
+POST https://poke-stats.huliaiya.icu/call
 Content-Type: application/json
 
-{"type": "柴郡猫"}   # type 可省略，省略时只计总调用次数
-
-GET https://poke-stats.huliaiya.icu/call          # 打开链接也会 +1
-GET https://poke-stats.huliaiya.icu/img/&lt;类型&gt;/&lt;文件名&gt;  # +1 后 302 跳转到原图</code></pre>
+{"type": "柴郡猫"}   # type 可省略，省略时只计总调用次数</code></pre>
     <h3>5. 随机取一张（JavaScript 示例）</h3>
-    <pre><code>const base = "https://huliaiya.github.io/poke-pages"
+    <pre><code>const base = "https://poke-stats.huliaiya.icu"
 const index = await (await fetch(`${base}/index.json`)).json()
 const types = Object.keys(index)
 const type = types[Math.floor(Math.random() * types.length)]
 const file = index[type][Math.floor(Math.random() * index[type].length)]
-// 用计次接口取图：会计入调用次数并 302 到原图
-const url = `https://poke-stats.huliaiya.icu/img/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
+// 计次接口取图：+1 计入调用次数后 302 到原图
+const url = `${base}/poke/${encodeURIComponent(type)}/${encodeURIComponent(file)}`</code></pre>
     <h3>6. 统计与运行架构</h3>
     <p>整个系统三端解耦，公开仓库和插件配置中都不持有 GitHub token：</p>
     <ul>
       <li><b>QQ 事件</b>：QQ 官方机器人推送戳一戳事件 → 服务器 Yunzai 容器中的 QQBot-Plugin 转成 <code>notice.group.poke</code> / <code>notice.friend.poke</code> → QQBot-Poke-Plugin 处理并回复。</li>
       <li><b>图片源</b>：GitHub Pages 静态图库（63 个类型、7,301 张：webp / gif / png）。插件先自行下载图片 Buffer（超时/重试/双源/校验/换图）再发送，避免加载失败。</li>
-      <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量；外部脚本取图后 POST <code>/call</code> 计入调用次数。</li>
-      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问静态图片不计入统计；插件通过 <code>/report</code> 上报（需密钥）；外部脚本可 POST <code>/call</code> 计入调用次数（公开接口，每次 +1）；<code>/pv</code> 仅统计图库页面发起的访问。</li>
+      <li><b>统计中转</b>：Cloudflare Worker <code>https://poke-stats.huliaiya.icu</code> + Workers KV。插件成功/失败取图后 POST <code>/report</code>；页面与指令读 GET <code>/stats</code>；页面刷新时 POST <code>/pv</code> 累加访问量；外部脚本用 <code>/index.json</code>、<code>/poke/</code>、<code>/call</code> 调用接口都会计入调用次数。</li>
+      <li><b>统计口径</b>：<code>total</code>/<code>types</code> 为累计数据，排行按累计次数排序；<code>today</code> 为今日（北京时间）调用数；<code>errorTotal</code>/<code>errorToday</code> 为图片获取失败次数，错误率 = 失败 / (成功 + 失败)。被戳统计为每个用户每个插件本地存储，不会上传（页面不展示）；直接访问 GitHub Pages 静态图片不计入统计；插件通过 <code>/report</code> 上报（需密钥）；外部脚本走 <code>/index.json</code>、<code>/poke/</code>、<code>/call</code> 接口会公开计次（每次 +1）；<code>/pv</code> 仅统计图库页面发起的访问。</li>
       <li><b>凭证</b>：插件只配置 <code>statsApi</code> URL，无 token；Worker 纯 KV 运行，不调用 GitHub API。</li>
     </ul>
     <p>若统计暂时获取不到，可稍后刷新重试。</p>

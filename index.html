@@ -21,7 +21,7 @@
     --sub: #98a3ba;
     --body-text: #cfd6e6;
     --accent: #7bd3ff;
-    --accent2: #b18cff;
+    --accent2: #a8e1ff;
     --pre-bg: #0a0d18;
     --pre-txt: #cfe3ff;
     --img-bg: #141827;
@@ -31,9 +31,9 @@
     --shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.25);
     --bg:
       radial-gradient(900px 500px at 15% -10%, rgba(70,110,220,.35), transparent 60%),
-      radial-gradient(800px 500px at 90% 0%, rgba(160,90,255,.25), transparent 55%),
+      radial-gradient(800px 500px at 90% 0%, rgba(130,200,255,.25), transparent 55%),
       linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
-    --title-grad: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    --title-grad: linear-gradient(92deg, #7bd3ff 0%, #a8e1ff 55%, #d9f3ff 100%);
   }
   @media (prefers-color-scheme: light) {
     :root {
@@ -50,7 +50,7 @@
       --sub: #64748b;
       --body-text: #334155;
       --accent: #2563eb;
-      --accent2: #7c3aed;
+      --accent2: #38bdf8;
       --pre-bg: #f8fafc;
       --pre-txt: #1e293b;
       --img-bg: #e2e8f0;
@@ -60,9 +60,9 @@
       --shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 10px 30px rgba(15,23,42,.12);
       --bg:
         radial-gradient(900px 500px at 15% -10%, rgba(96,165,250,.28), transparent 60%),
-        radial-gradient(800px 500px at 90% 0%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(800px 500px at 90% 0%, rgba(125,211,252,.22), transparent 55%),
         linear-gradient(180deg, #f6f9ff 0%, #eef2f9 100%);
-      --title-grad: linear-gradient(92deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+      --title-grad: linear-gradient(92deg, #2563eb 0%, #3b82f6 55%, #38bdf8 100%);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -131,7 +131,16 @@
   .rank-name { color: var(--txt-strong); }
   .rank-count { color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar { height: 8px; margin-top: 5px; border-radius: 99px; background: var(--bar-bg); overflow: hidden; }
-  .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
+  .bar > i { display: block; height: 100%; border-radius: 99px; transition: width .5s ease;
+    background: linear-gradient(90deg,
+      hsl(calc(var(--hue, 0deg) + 0deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 51deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 102deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 153deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 204deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 255deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 306deg), 88%, 62%),
+      hsl(calc(var(--hue, 0deg) + 360deg), 88%, 62%)); }
   .empty { color: var(--sub); font-size: 14px; padding: 6px 0; line-height: 1.7; }
   .btn {
     margin-top: 10px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
@@ -299,6 +308,9 @@ await fetch("https://poke-stats.huliaiya.icu/call", {
 <script>
 const fmt = n => Number(n || 0).toLocaleString("zh-CN")
 const $ = id => document.getElementById(id)
+
+// 每次打开页面随机一个彩虹色相，进度条颜色每次都不一样
+document.documentElement.style.setProperty("--hue", Math.floor(Math.random() * 360) + "deg")
 
 const dateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 const fmtShortDate = iso => {
